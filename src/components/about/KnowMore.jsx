@@ -54,13 +54,13 @@ function KnowMore() {
         </div>
 
         {/* Co-Curricular Activities */}
-        <h2 className="text-3xl font-bold mt-20 mb-6 text-center text-gray-900">Co-Curricular Activities</h2>
+        {/* <h2 className="text-3xl font-bold mt-20 mb-6 text-center text-gray-900">Co-Curricular Activities</h2>
         <ul className="list-disc list-inside text-gray-800 space-y-2">
           <li>Smart India Hackathon 2023 – National Finalist</li>
           <li>Completed AI/ML workshop by NASSCOM & APSSDC</li>
           <li>Technical paper presented at TechVerse 2024</li>
           <li>Volunteered for college fests and coding events</li>
-        </ul>
+        </ul> */}
       </div>
     </div>
   );

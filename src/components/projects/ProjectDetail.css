@@ -108,6 +108,7 @@ body {
   color: #000;
   padding: 1.5rem;
   border-radius: 14px;
+  max-height: 350px;
   box-shadow: 0 4px 12px var(--shadow);
 }
 

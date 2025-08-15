@@ -21,7 +21,7 @@ const Loader = ({ onFinish }) => {
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress((prev) => Math.min(prev + 2, 100));
-    }, 90); // Fast animation
+    }, 50); // Fast animation
 
     return () => clearInterval(interval);
   }, []);
