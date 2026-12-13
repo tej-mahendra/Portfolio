@@ -1,0 +1,415 @@
+[
+  {
+    "slug": "resolink",
+    "title": "ResoLink",
+    "category": "Full-stack",
+    "discipline": "Resource Sharing Platform",
+    "summary": "A shared library for discovering, tagging, and saving learning resources.",
+    "cover": "resolink-cover.webp",
+    "alt": "ResoLink landing screen in a dark device frame",
+    "caption": "Interface capture",
+    "overview": "I built ResoLink so students could keep useful material in one place. A tag-based search connects each upload to the people looking for it, while likes and saves help users keep track of what matters.",
+    "technology": [
+      "React.js",
+      "Bootstrap",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "bcrypt"
+    ],
+    "features": [
+      "User Authentication & Profile Management",
+      "Resource Uploading with Categorization & Tagging",
+      "Advanced Search & Filtering",
+      "Like & Save Functionality",
+      "Profile Analytics (uploads, likes, saves)",
+      "Responsive UI"
+    ],
+    "facts": [
+      {
+        "title": "Role",
+        "detail": "Full Stack Developer"
+      },
+      {
+        "title": "Timeline",
+        "detail": "Jan 2024 – Feb 2024"
+      },
+      {
+        "title": "Team",
+        "detail": "Solo Project"
+      }
+    ],
+    "challenges": [
+      "Optimizing performance for large resource datasets",
+      "Designing scalable database schema",
+      "Implementing secure authentication and access control"
+    ],
+    "future": [
+      "User reviews and feedback system",
+      "External integrations",
+      "Enhanced collaboration features",
+      "Advanced analytics dashboard"
+    ],
+    "live": "https://resolink.vercel.app/",
+    "source": "https://github.com/tej-mahendra/Resource-Sharing-Platform",
+    "screenshot": "resolink-screen.webp",
+    "gallery": [
+      {
+        "file": "image-01.jpg",
+        "caption": "Project image 01",
+        "alt": "ResoLink screenshot placeholder 1"
+      },
+      {
+        "file": "image-02.jpg",
+        "caption": "Project image 02",
+        "alt": "ResoLink screenshot placeholder 2"
+      },
+      {
+        "file": "image-03.jpg",
+        "caption": "Project image 03",
+        "alt": "ResoLink screenshot placeholder 3"
+      }
+    ]
+  },
+  {
+    "slug": "schedguru",
+    "title": "SchedGuru",
+    "category": "Full-stack",
+    "discipline": "Academic Scheduling",
+    "summary": "Faculty availability and exam seating, coordinated in one place.",
+    "cover": "schedguru-cover.webp",
+    "alt": "SchedGuru landing screen with navigation to faculty, rooms, and administration",
+    "caption": "Interface capture",
+    "overview": "Finding an available lecturer and assigning exam seats both depend on the same thing: a reliable view of people, rooms, and time. I led backend development for a two-person team to bring those workflows into one scheduling platform.",
+    "technology": [
+      "React.js",
+      "Bootstrap",
+      "Node.js",
+      "Express.js",
+      "MongoDB"
+    ],
+    "features": [
+      "Real-time Faculty Schedule Search",
+      "Faculty Availability Checker",
+      "Automated & Randomized Exam Seating",
+      "Admin Dashboard for Schedule and Room Management",
+      "Responsive User Interface"
+    ],
+    "facts": [
+      {
+        "title": "Role",
+        "detail": "Back end Developer & Team Lead"
+      },
+      {
+        "title": "Timeline",
+        "detail": "Dec 2023 – Jan 2024"
+      },
+      {
+        "title": "Team",
+        "detail": "Team of 2"
+      }
+    ],
+    "challenges": [
+      "Designing complex scheduling and seating allocation algorithms",
+      "Ensuring efficient real-time data rendering without socket.io",
+      "Handling edge cases in dynamic seat mapping for randomization"
+    ],
+    "future": [
+      "Role-based authentication (Admin, Faculty, Student)",
+      "Real-time updates via WebSockets",
+      "Notification system for schedule/seating changes",
+      "Integration with institutional databases"
+    ],
+    "live": "https://sched-guru.vercel.app/",
+    "source": "https://github.com/tej-mahendra/SchedGuru",
+    "screenshot": "schedguru-screen.webp",
+    "gallery": [
+      {
+        "file": "image-01.jpg",
+        "caption": "Project image 01",
+        "alt": "SchedGuru screenshot placeholder 1"
+      },
+      {
+        "file": "image-02.jpg",
+        "caption": "Project image 02",
+        "alt": "SchedGuru screenshot placeholder 2"
+      },
+      {
+        "file": "image-03.jpg",
+        "caption": "Project image 03",
+        "alt": "SchedGuru screenshot placeholder 3"
+      }
+    ]
+  },
+  {
+    "slug": "resume-jd-matcher",
+    "title": "Resume–JD Matcher",
+    "category": "AI / ML",
+    "discipline": "Semantic Matching",
+    "summary": "A second pair of eyes on the fit between a résumé and a job description.",
+    "cover": "matcher-cover.webp",
+    "alt": "Résumé Matcher interface showing the résumé upload and job description fields",
+    "caption": "Interface capture",
+    "overview": "I paired a React interface with a Flask backend and Gemini 2.5 Flash to compare the meaning of a résumé with the requirements of a role. The result identifies skill gaps and gives the applicant specific points to improve.",
+    "technology": [
+      "Python",
+      "Flask",
+      "React",
+      "Google Gemini 2.5 Flash",
+      "NLP"
+    ],
+    "features": [
+      "Semantic resume-JD matching with Gemini 2.5 Flash",
+      "Skill gap identification and suggestions",
+      "70%+ reduction in manual screening time"
+    ],
+    "facts": [
+      {
+        "title": "Role",
+        "detail": "AI/ML Developer"
+      },
+      {
+        "title": "Timeline",
+        "detail": "2025"
+      },
+      {
+        "title": "Team",
+        "detail": "Solo Project"
+      }
+    ],
+    "challenges": [],
+    "future": [],
+    "live": "https://resume-matcher-psi-eight.vercel.app/",
+    "source": "https://github.com/tej-mahendra/Resume-Matcher",
+    "screenshot": "matcher-screen.webp",
+    "gallery": [
+      {
+        "file": "image-01.jpg",
+        "caption": "Project image 01",
+        "alt": "Resume–JD Matcher screenshot placeholder 1"
+      },
+      {
+        "file": "image-02.jpg",
+        "caption": "Project image 02",
+        "alt": "Resume–JD Matcher screenshot placeholder 2"
+      },
+      {
+        "file": "image-03.jpg",
+        "caption": "Project image 03",
+        "alt": "Resume–JD Matcher screenshot placeholder 3"
+      }
+    ]
+  },
+  {
+    "slug": "agri-advisor",
+    "title": "Agri Advisor",
+    "category": "Mobile",
+    "discipline": "Smart Farming",
+    "summary": "Crop recommendations and local weather in an Android field guide.",
+    "cover": "agri-cover.webp",
+    "alt": "Concept illustration of a leaf assembled from fine green lines",
+    "caption": "Concept illustration",
+    "overview": "I built an Android app that brings crop recommendations and weather conditions into one place. A Flask API serves the machine learning model, while Firebase stores user data and supports the mobile experience.",
+    "technology": [
+      "Java",
+      "Android SDK",
+      "XML",
+      "Firebase",
+      "Python Flask API",
+      "ML (Scikit-learn)",
+      "OpenWeatherMap API"
+    ],
+    "features": [
+      "ML-based crop recommendation",
+      "Real-time weather API integration",
+      "User authentication & profile management",
+      "Firebase real-time data storage",
+      "Interactive dashboard",
+      "Crop search and filtering",
+      "Offline accessibility support"
+    ],
+    "facts": [
+      {
+        "title": "Role",
+        "detail": "Android Developer"
+      },
+      {
+        "title": "Timeline",
+        "detail": "Aug 2023 – Oct 2023"
+      },
+      {
+        "title": "Team",
+        "detail": "Solo Project"
+      }
+    ],
+    "challenges": [
+      "Deploying ML model through Flask API and integrating with Android app",
+      "Real-time data handling in low-connectivity rural areas",
+      "Designing intuitive UI for non-technical users"
+    ],
+    "future": [
+      "AI-driven pest detection and yield prediction",
+      "IoT integration for real-time soil monitoring",
+      "Automated irrigation suggestions",
+      "Multi-language support for rural accessibility",
+      "Market price insights to help farmers increase profits"
+    ],
+    "source": "https://github.com/tej-mahendra/Agri-Advisor",
+    "gallery": [
+      {
+        "file": "image-01.jpg",
+        "caption": "Project image 01",
+        "alt": "Agri Advisor screenshot placeholder 1"
+      },
+      {
+        "file": "image-02.jpg",
+        "caption": "Project image 02",
+        "alt": "Agri Advisor screenshot placeholder 2"
+      },
+      {
+        "file": "image-03.jpg",
+        "caption": "Project image 03",
+        "alt": "Agri Advisor screenshot placeholder 3"
+      }
+    ]
+  },
+  {
+    "slug": "crop-recommendation-yield",
+    "title": "Crop Recommendation & Yield Prediction",
+    "category": "AI / ML",
+    "discipline": "Agricultural Models",
+    "summary": "Two models turn soil and climate data into crop and yield estimates.",
+    "cover": "crop-cover.webp",
+    "alt": "Concept illustration of two peaks in a wireframe terrain",
+    "caption": "Concept illustration",
+    "overview": "Our three-person team worked on two related decisions: which crop to plant and how much it might yield. We used classification for the crop choice and regression for the yield estimate, evaluating each task separately.",
+    "technology": [
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn"
+    ],
+    "features": [
+      "Dual ML model implementation (classification + regression)",
+      "Crop recommendation using soil & climate parameters (N, P, K, pH, rainfall)",
+      "Yield prediction based on crop year, season, and cultivation area",
+      "Model performance evaluation using accuracy, R² score, RMSE",
+      "Data preprocessing, feature engineering, and Visualization"
+    ],
+    "facts": [
+      {
+        "title": "Role",
+        "detail": "ML Engineer & Project Lead"
+      },
+      {
+        "title": "Timeline",
+        "detail": "Oct 2023 – Nov 2023"
+      },
+      {
+        "title": "Team",
+        "detail": "Team of 3"
+      }
+    ],
+    "challenges": [
+      "Feature selection and handling high-dimensional agricultural data",
+      "Building integrated pipeline for classification and regression",
+      "Improving yield prediction accuracy and reducing Mean Absolute Error"
+    ],
+    "future": [
+      "Integration with IoT and satellite data for real-time insights",
+      "Mobile/web-based interface for farmer accessibility",
+      "Deep learning implementation for improved prediction accuracy",
+      "Climate change adaptation through advanced forecasting algorithms",
+      "Multi-crop simultaneous yield forecasting"
+    ],
+    "source": "https://github.com/tej-mahendra/Crop_Recommendation",
+    "gallery": [
+      {
+        "file": "image-01.jpg",
+        "caption": "Project image 01",
+        "alt": "Crop Recommendation & Yield Prediction screenshot placeholder 1"
+      },
+      {
+        "file": "image-02.jpg",
+        "caption": "Project image 02",
+        "alt": "Crop Recommendation & Yield Prediction screenshot placeholder 2"
+      },
+      {
+        "file": "image-03.jpg",
+        "caption": "Project image 03",
+        "alt": "Crop Recommendation & Yield Prediction screenshot placeholder 3"
+      }
+    ]
+  },
+  {
+    "slug": "lung-cancer-detector",
+    "title": "Lung Cancer Detection",
+    "category": "AI / ML",
+    "discipline": "Risk Classification",
+    "summary": "A study of lung cancer risk classification using symptoms and lifestyle data.",
+    "cover": "lung-cover.webp",
+    "alt": "Concept illustration of a boundary separating two point clouds",
+    "caption": "Concept illustration",
+    "overview": "I trained a logistic regression model on symptom and lifestyle data to explore lung cancer risk classification. The project examined class imbalance and measured precision, recall, and F1 alongside accuracy.",
+    "technology": [
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+      "Matplotlib",
+      "NumPy"
+    ],
+    "features": [
+      "Binary classification using Logistic Regression",
+      "96.77% prediction accuracy",
+      "Performance evaluation with F1-score, precision, recall",
+      "Data visualization (histograms & correlation heatmaps)",
+      "Feature preprocessing and class balancing"
+    ],
+    "facts": [
+      {
+        "title": "Role",
+        "detail": "ML Engineer"
+      },
+      {
+        "title": "Timeline",
+        "detail": "Sep 2023 – Oct 2023"
+      },
+      {
+        "title": "Team",
+        "detail": "Solo Project"
+      }
+    ],
+    "challenges": [
+      "Handling imbalanced and noisy medical data",
+      "Reducing false negatives for critical cases",
+      "Ensuring model generalization with limited samples"
+    ],
+    "future": [
+      "Extend to deep learning (CNN/RNN) for medical imaging",
+      "Integration with patient health monitoring systems",
+      "Real-time diagnostic dashboard for doctors",
+      "Support for multi-disease prediction models"
+    ],
+    "source": "https://github.com/tej-mahendra/LungCancerDetection",
+    "gallery": [
+      {
+        "file": "image-01.jpg",
+        "caption": "Project image 01",
+        "alt": "Lung Cancer Detection screenshot placeholder 1"
+      },
+      {
+        "file": "image-02.jpg",
+        "caption": "Project image 02",
+        "alt": "Lung Cancer Detection screenshot placeholder 2"
+      },
+      {
+        "file": "image-03.jpg",
+        "caption": "Project image 03",
+        "alt": "Lung Cancer Detection screenshot placeholder 3"
+      }
+    ]
+  }
+]
