@@ -1,0 +1,155 @@
+.overlay.soon-page {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+
+.soon {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 64px 24px 130px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 42%, #000, transparent 78%);
+  mask-image: radial-gradient(60% 55% at 50% 42%, #000, transparent 78%);
+  animation: drift 30s linear infinite;
+}
+
+.soon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(38% 38% at 50% 34%, hsl(var(--h) 80% 55% / .2), transparent 70%);
+}
+
+@keyframes drift {
+  to { background-position: 56px 56px; }
+}
+
+.soon > * {
+  position: relative;
+  z-index: 1;
+}
+
+.soon > .close {
+  position: absolute;
+  z-index: 5;
+}
+
+.soon-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+}
+
+.soon-stage > i {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--h) 80% 58% / .55);
+  opacity: 0;
+  animation: soon-ring 3.6s var(--d) cubic-bezier(.2, .6, .3, 1) infinite;
+}
+
+@keyframes soon-ring {
+  from { transform: scale(.4); opacity: .8; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+.soon-stage .picon {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+
+.soon-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.soon-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--h) 80% 55%);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.soon h2 {
+  max-width: 16ch;
+  font: italic 400 clamp(2.5rem, 6.2vw, 4.6rem)/.98 var(--serif);
+  letter-spacing: -.015em;
+}
+
+.soon-lead {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.soon-lead b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.soon-bar {
+  width: 220px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.soon-bar::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, hsl(var(--h) 80% 55%), transparent);
+  animation: sweep 1.9s var(--ease) infinite;
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(260%); }
+}
+
+.soon .chips {
+  justify-content: center;
+}
+
+.soon .actions {
+  justify-content: center;
+  margin-top: 6px;
+}
+
+@media (max-height: 520px) and (min-width: 560px) {
+  .soon {
+    padding: 48px 24px 110px;
+    gap: 12px;
+  }
+
+  .soon-stage {
+    width: 120px;
+    height: 120px;
+  }
+}

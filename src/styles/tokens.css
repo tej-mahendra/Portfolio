@@ -1,0 +1,55 @@
+/* Design tokens: fonts, colours, spacing, easing. Light is the default, dark overrides it. */
+
+@font-face { font-family: "DM Sans"; src: url(/fonts/dm-sans.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url(/fonts/instrument-serif-italic.woff2) format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+:root {
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-lg: 22px;
+  --r-md: 14px;
+  --max: 1120px;
+  --ib: clamp(30px, calc((100vw - 72px) / 8), 44px);
+  --edge: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  color-scheme: light;
+  --bg: #f2f5f6;
+  --surface: #ffffff;
+  --surface-2: #e8edef;
+  --ink: #0d1a21;
+  --muted: #4f616b;
+  --line: rgba(13, 26, 33, .12);
+  --accent: #0b6b7d;
+  --accent-ink: #ffffff;
+  --accent-soft: #d6ecef;
+  --shadow: rgba(12, 30, 40, .28);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1117;
+  --surface: #111b24;
+  --surface-2: #182632;
+  --ink: #e8f0f3;
+  --muted: #9db0ba;
+  --line: rgba(232, 240, 243, .12);
+  --accent: #6fd0de;
+  --accent-ink: #06222a;
+  --accent-soft: rgba(111, 208, 222, .14);
+  --shadow: rgba(0, 0, 0, .65);
+}
+
+@media (min-width: 1700px) {
+  :root {
+    --max: 1280px;
+    --ib: 50px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --max: 1480px;
+    --ib: 58px;
+  }
+}

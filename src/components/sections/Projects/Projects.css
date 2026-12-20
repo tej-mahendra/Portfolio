@@ -1,0 +1,142 @@
+.cards {
+  display: grid;
+  gap: 28px;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 400px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: 0 28px 48px -32px var(--shadow);
+}
+
+@media (min-width: 900px) and (min-height: 830px) {
+  .card {
+    position: sticky;
+    top: calc(28px + var(--i) * 16px);
+  }
+}
+
+.card.reveal {
+  transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .4s, box-shadow .4s;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    box-shadow: 0 36px 60px -34px var(--shadow);
+  }
+}
+
+/* Keyboard focus only: clicking a card must not leave a ring around it. */
+.card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card-media {
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.card-media.empty {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(70% 70% at 50% 40%, var(--accent-soft), transparent 70%), var(--surface-2);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 1s var(--ease);
+}
+
+.card:hover .card-media img {
+  transform: scale(1.015);
+}
+
+.card-body {
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 3.2vw, 44px);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-year {
+  color: var(--muted);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card h3 {
+  font: italic 400 clamp(2.2rem, 4vw, 3.2rem)/1 var(--serif);
+}
+
+.card-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-kind {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: .92rem;
+}
+
+.card-sum {
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.card .chips {
+  margin-top: 4px;
+}
+
+.card-go {
+  pointer-events: none;
+  margin-top: auto;
+  padding-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: .94rem;
+  font-weight: 600;
+}
+.card-go .icon { transition: transform .3s var(--ease); }
+.card:is(:hover, :focus-within) .card-go .icon { transform: translate(3px, -3px); }
+
+@media (max-width: 899px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .card-media.empty { min-height: 180px; }
+  .card-media img { height: auto; }
+}

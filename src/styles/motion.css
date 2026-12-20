@@ -1,0 +1,98 @@
+/* Shared motion: scroll progress, reveal-on-scroll, pointer spotlight and the theme-change transition. */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .45s;
+}
+
+.theme-vt::view-transition-old(root),
+.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-vt::view-transition-old(root) {
+  z-index: 1;
+}
+
+.theme-vt::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.progress {
+  position: fixed;
+  z-index: 80;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes grow {
+    to { transform: scaleX(1); }
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity .9s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.glow {
+  position: relative;
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 15%, transparent), transparent 65%);
+}
+
+.glow:hover::after {
+  opacity: 1;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes blink {
+  50% { opacity: .25; }
+}
+
+@media (hover: none) {
+  .glow::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_help": "Copy this object into src/data/projects.json. Only slug, title and summary are required; every empty field is hidden on the site. Images live in public/images/projects/<slug>/ : cover.webp and screenshot.webp at the top level, gallery images in gallery/. The cover, screenshot and gallery fields hold file names only.",
+  "slug": "my-project",
+  "title": "Project name",
+  "category": "Full-stack",
+  "discipline": "What it is, in two or three words",
+  "hue": 210,
+  "summary": "One sentence shown on the project card.",
+  "overview": "Two or three sentences: the problem, what you built, and the result.",
+  "features": [
+    "Feature one",
+    "Feature two"
+  ],
+  "challenges": [
+    {
+      "challenge": "What was hard",
+      "solution": "How you solved it"
+    },
+    "A plain string also works for a challenge with no solution yet"
+  ],
+  "future": [
+    "What you would build next"
+  ],
+  "facts": [
+    {
+      "title": "Role",
+      "detail": "Your role"
+    },
+    {
+      "title": "Timeline",
+      "detail": "Jan 2025 – Mar 2025"
+    },
+    {
+      "title": "Team",
+      "detail": "Solo project"
+    }
+  ],
+  "technology": [
+    "React",
+    "Node.js"
+  ],
+  "cover": "cover.webp",
+  "alt": "Describe the cover image",
+  "screenshot": "",
+  "gallery": [
+    {
+      "file": "image-01.jpg",
+      "caption": "What this screen shows",
+      "alt": "Describe the image"
+    }
+  ],
+  "live": "https://",
+  "source": "https://github.com/"
+}

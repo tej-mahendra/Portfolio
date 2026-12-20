@@ -1,0 +1,356 @@
+/* =========================
+   Hero layout
+   ========================= */
+
+.hero {
+  position: relative;
+  overflow: clip;
+  padding: clamp(128px, 14vw, 168px) 0 clamp(56px, 8vw, 96px);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    55% 60% at 82% 20%,
+    var(--accent-soft),
+    transparent 70%
+  );
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+/* =========================
+   Entrance animations
+   ========================= */
+
+.hero-copy > *,
+.portrait {
+  animation: rise-in 1s var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 90ms + 120ms);
+}
+
+.hero-copy > :nth-child(2) {
+  --n: 1;
+}
+
+.hero-copy > :nth-child(3) {
+  --n: 2;
+}
+
+.hero-copy > :nth-child(4) {
+  --n: 3;
+}
+
+.hero-copy > :nth-child(5) {
+  --n: 4;
+}
+
+.hero-copy > :nth-child(6) {
+  --n: 5;
+}
+
+/* =========================
+   Greeting and typography
+   ========================= */
+
+.hero-greeting {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.hero h1 {
+  margin: 0 0 24px;
+  font: italic 400 clamp(3.4rem, 8.4vw, 7rem) / 0.95 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tagline {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero-intro {
+  margin: 22px 0 32px;
+  max-width: 54ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.hero-intro p {
+  margin: 0;
+}
+
+.hero-intro p + p {
+  margin-top: 12px;
+}
+
+.hero-intro p:last-child {
+  font-style: italic;
+}
+
+/* =========================
+   Portrait
+   ========================= */
+
+.portrait {
+  --n: 2;
+
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+  margin: 0;
+}
+
+.portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  box-shadow: 0 30px 60px -30px var(--shadow);
+}
+
+/* =========================
+   Portrait rings
+   ========================= */
+
+.rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.rings i {
+  position: absolute;
+  width: calc(100% + var(--s) * 1px);
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 2.6s var(--d) cubic-bezier(0.2, 0.7, 0.2, 1)
+    forwards;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: var(--o);
+  }
+}
+
+/* =========================
+   Pointer ripple effect
+   ========================= */
+
+.ripples {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ripple {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: ripple 1.8s cubic-bezier(0.2, 0.7, 0.3, 1)
+    forwards;
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.05);
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   Tablet
+   ========================= */
+
+@media (max-width: 899px) {
+  .portrait {
+    width: min(100%, 300px);
+  }
+
+  .hero-grid {
+    gap: clamp(24px, 4vw, 48px);
+  }
+}
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width: 719px) {
+  /* Clear the layout switch and theme control. */
+
+  .hero {
+    padding: 72px 0 40px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /*
+   * The portrait scales according to the initial viewport
+   * height measured in Hero.jsx.
+   *
+   * This prevents it from growing when mobile browser
+   * toolbars disappear while scrolling.
+   */
+
+  .portrait {
+    order: -1;
+    width: clamp(
+      100px,
+      calc((var(--hero-vh, 100svh) - 480px) * 0.8),
+      240px
+    );
+  }
+
+  .rings i {
+    width: calc(100% + var(--s) * 0.55px);
+  }
+
+  .hero-greeting {
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    margin-bottom: 16px;
+  }
+
+  .hero-intro {
+    margin-top: 16px;
+    margin-bottom: 24px;
+    max-width: 60ch;
+  }
+}
+
+/* =========================
+   Landscape / short screens
+   ========================= */
+
+@media (max-height: 520px) and (min-width: 560px) {
+  .hero {
+    padding: 88px 0 110px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 24px;
+  }
+
+  .portrait {
+    order: 0;
+    width: min(100%, 220px);
+  }
+
+  .rings i:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* =========================
+   Small mobile screens
+   ========================= */
+
+@media (max-width: 560px) {
+  .hero-greeting {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2.6rem, 11vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .tagline {
+    font-size: clamp(1.15rem, 4.8vw, 1.4rem);
+    line-height: 1.3;
+  }
+
+  .hero-intro {
+    margin: 12px 0 20px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .hero-intro p + p {
+    margin-top: 10px;
+  }
+
+  .hero .btn {
+    padding-block: 11px;
+  }
+}
+
+/* =========================
+   Accessibility
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .portrait {
+    animation: none;
+  }
+
+  .rings i {
+    animation: none;
+    opacity: var(--o);
+  }
+
+  .ripples {
+    display: none;
+  }
+}

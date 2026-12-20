@@ -1,0 +1,20 @@
+.contact h2 {
+  font: italic 400 clamp(2.6rem, 6vw, 4.4rem)/1 var(--serif);
+  letter-spacing: -.01em;
+}
+
+.contact {
+  border-top: 1px solid var(--line);
+  padding-bottom: 140px;
+}
+
+.contact p {
+  margin: 16px 0 28px;
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.contact .legal {
+  margin: 64px 0 0;
+  font-size: .88rem;
+}

@@ -1,0 +1,176 @@
+.stack-card {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.stack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stack-head label {
+  font-weight: 600;
+}
+
+.stack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.tone-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9px;
+  background: var(--ink);
+  transition: transform .5s var(--spring);
+}
+
+.tone[data-active="mono"] .tone-thumb {
+  transform: translateX(100%);
+}
+
+.tone button {
+  position: relative;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .3s;
+}
+
+.tone button[aria-pressed="true"] {
+  color: var(--bg);
+}
+
+.select {
+  position: relative;
+  min-width: 200px;
+}
+
+.select select {
+  width: 100%;
+  appearance: none;
+  padding: 11px 42px 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.select .icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  color: var(--muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tiles li {
+  animation: rise-in .6s var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 45ms);
+  transition: transform .4s var(--ease), border-color .3s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.tiles li:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.tiles b,
+.tiles small {
+  display: block;
+}
+
+.tiles small {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.tiles[data-tone="mono"] .tech {
+  background: var(--surface-2);
+  border-color: var(--line);
+  box-shadow: none;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+}
+
+.tiles[data-tone="mono"] li:hover .tech {
+  color: var(--ink);
+  box-shadow: 0 12px 22px -14px var(--shadow);
+}
+
+.also {
+  margin-top: 18px;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+.also span {
+  color: var(--ink);
+}
+
+.tiles li:hover .tech {
+  transform: scale(1.14) rotate(-5deg);
+  box-shadow: 0 12px 22px -12px var(--brand, var(--shadow));
+}
+
+@media (pointer: coarse) {
+  .tone button {
+    padding: 12px 16px;
+  }
+
+  .select select {
+    padding-block: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .stack-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stack-controls {
+    justify-content: space-between;
+  }
+
+  .select {
+    flex: 1;
+    min-width: 0;
+  }
+}

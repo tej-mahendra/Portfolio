@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "store-intelligence",
+    "title": "Store Intelligence System",
+    "kind": "Computer vision",
+    "icon": "eye",
+    "hue": 200,
+    "status": "Case study soon",
+    "teaser": "Counts and tracks people in retail footage and turns it into live store analytics.",
+    "tags": [
+      "YOLOv8",
+      "ByteTrack",
+      "FastAPI",
+      "SQLite"
+    ]
+  },
+  {
+    "slug": "ask-tej",
+    "title": "Ask Tej",
+    "kind": "Personal RAG assistant",
+    "icon": "chat",
+    "hue": 280,
+    "status": "In development",
+    "teaser": "A chat assistant that answers questions about my skills, projects and certifications, grounded in my own work.",
+    "tags": [
+      "RAG",
+      "LLM"
+    ]
+  },
+  {
+    "slug": "command-agent",
+    "title": "Command Agent",
+    "kind": "Terminal AI agent",
+    "icon": "terminal",
+    "hue": 150,
+    "status": "In development",
+    "teaser": "A console agent that turns plain-English instructions into commands and runs them only after you approve.",
+    "tags": [
+      "LLM agents",
+      "CLI"
+    ]
+  },
+  {
+    "slug": "skin-companion",
+    "title": "Skin Companion",
+    "kind": "Progressive web app",
+    "icon": "droplet",
+    "hue": 340,
+    "status": "In development",
+    "teaser": "A skincare routine companion: log your products, tick off daily steps and keep track of follow-ups.",
+    "tags": [
+      "PWA"
+    ]
+  }
+]

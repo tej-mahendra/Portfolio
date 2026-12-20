@@ -1,0 +1,129 @@
+.printer-overlay {
+  display: flex;
+  justify-content: center;
+  padding: clamp(16px, 6vh, 56px) 12px 120px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+
+.printer {
+  position: relative;
+  width: min(440px, 100%);
+}
+
+.printer .close {
+  top: -8px;
+  right: -8px;
+}
+
+.printer-body {
+  position: relative;
+  z-index: 2;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 12px 12px;
+  background: linear-gradient(var(--surface-2), var(--surface));
+  box-shadow: 0 24px 48px -24px var(--shadow);
+}
+
+.printer-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e3a008;
+  animation: blink .6s steps(2) infinite;
+}
+
+.done .led {
+  background: #2fb26b;
+  animation: none;
+}
+
+.slot {
+  height: 10px;
+  margin: 14px -4px 0;
+  border-radius: 6px;
+  background: #05090c;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, .1);
+}
+
+.tray {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  margin: -2px auto 0;
+  padding-bottom: 14px;
+  overflow: hidden;
+}
+
+.paper {
+  position: relative;
+  background: #fbfaf7;
+  color: #1c2226;
+  padding: 24px 22px 30px;
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .5);
+  animation: feed 3.2s steps(44, end) both;
+}
+
+.paper pre {
+  margin: 0;
+  font: .78rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: linear-gradient(135deg, #fbfaf7 5px, transparent 0) 0 0 / 14px 10px, linear-gradient(225deg, #fbfaf7 5px, transparent 0) 0 0 / 14px 10px;
+}
+
+@keyframes feed {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.printer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.printer-actions .btn {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: .88rem;
+  white-space: nowrap;
+}
+
+.printer-actions.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 560px) {
+  .printer-actions .btn {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper {
+    animation: none;
+  }
+}

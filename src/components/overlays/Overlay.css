@@ -1,0 +1,59 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(10px);
+  animation: fade .25s both;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes sink {
+  to { opacity: 0; transform: translateY(20px) scale(.985); }
+}
+
+.overlay.leaving {
+  animation: fade-out .26s var(--ease) forwards;
+  pointer-events: none;
+}
+
+.overlay.leaving .sheet,
+.overlay.leaving .printer,
+.overlay.leaving .soon {
+  animation: sink .26s var(--ease) forwards;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+.close {
+  position: absolute;
+  z-index: 5;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .close {
+    width: 46px;
+    height: 46px;
+  }
+}
