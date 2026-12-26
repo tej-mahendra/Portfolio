@@ -1,0 +1,71 @@
+/* One colour per group; the cluster layout in constellation.js uses the same names. */
+.sk {
+  --languages: #0b6b7d; --frontend: #a9660c; --backend: #a8435c; --ai: #6a4fb3; --mobile: #2f7d4f; --tools: #4d6270;
+  --hill1: #c5dade; --hill2: #a4c4c6; --hill3: #7da39b; --stem: #3f6b55;
+  --petal: #e0a32e; --core: #3a2a18; --mist: rgba(255, 255, 255, .5);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(var(--surface), var(--accent-soft));
+  box-shadow: 0 40px 80px -50px var(--shadow);
+}
+[data-theme="dark"] .sk {
+  --languages: #6fd0de; --frontend: #f0b95a; --backend: #ee8ba0; --ai: #b7a1f2; --mobile: #7fd69c; --tools: #9db3c0;
+  --hill1: #132a35; --hill2: #112a2e; --hill3: #0f2523; --stem: #2c5241;
+  --petal: #c99536; --core: #1d150c; --mist: rgba(111, 208, 222, .07);
+}
+.sk [data-g="languages"] { --c: var(--languages); }
+.sk [data-g="frontend"] { --c: var(--frontend); }
+.sk [data-g="backend"] { --c: var(--backend); }
+.sk [data-g="ai"] { --c: var(--ai); }
+.sk [data-g="mobile"] { --c: var(--mobile); }
+.sk [data-g="tools"] { --c: var(--tools); }
+
+.sk-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 16px 0; }
+.sk-filters button {
+  display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font-size: .85rem; transition: border-color .3s, transform .3s var(--ease);
+}
+.sk-filters button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.sk-filters button:hover { transform: translateY(-2px); }
+.sk-filters button[aria-pressed="true"] { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+
+.sk-stage { --k: 1; position: relative; height: clamp(620px, 60vw, 760px); }
+@media (max-width: 639px) { .sk-stage { height: 1280px; } }
+.sk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.sk-node {
+  position: absolute; top: 0; left: 0; width: 0; height: 0; padding: 0; border: 0; background: none;
+  cursor: grab; transition: opacity .4s;
+}
+.sk-node:active { cursor: grabbing; }
+.sk-node.is-dim { opacity: .28; }
+.sk-orb {
+  position: absolute; width: calc(var(--size) * var(--k)); height: calc(var(--size) * var(--k)); translate: -50% -50%;
+  display: grid; place-items: center; border-radius: 50%; touch-action: none;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: radial-gradient(circle at 32% 26%, #fff 0 6%, color-mix(in srgb, var(--c) 22%, var(--surface)) 42%, color-mix(in srgb, var(--c) 48%, var(--surface)));
+  box-shadow: inset -6px -8px 16px color-mix(in srgb, var(--c) 30%, transparent), 0 14px 24px -12px var(--shadow), 0 0 24px color-mix(in srgb, var(--c) 25%, transparent);
+  transition: scale .5s var(--spring), box-shadow .3s;
+}
+.sk-orb .tech { width: auto; height: auto; background: none; border: 0; box-shadow: none; color: var(--ink); }
+.sk-orb .tech svg { width: calc(var(--size) * var(--k) * .42); height: calc(var(--size) * var(--k) * .42); }
+.sk-abbr { font-weight: 700; font-size: calc(var(--size) * var(--k) * .26); color: var(--ink); }
+.sk-node:hover .sk-orb, .sk-node[aria-pressed="true"] .sk-orb { scale: 1.16; }
+.sk-node[aria-pressed="true"] .sk-orb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 30%, transparent), 0 0 38px var(--c); }
+.sk-node:focus-visible { outline: 0; }
+.sk-node:focus-visible .sk-orb { outline: 2px solid var(--accent); outline-offset: 4px; }
+.sk-label {
+  position: absolute; top: calc(var(--size) * var(--k) / 2 + 6px); left: 0; translate: -50% 0; white-space: nowrap;
+  padding: 2px 10px; border-radius: 8px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(8px);
+  font-size: .78rem; font-weight: 500; color: var(--ink);
+}
+.sk-info {
+  min-height: 4.6em; padding: 14px 20px; border-top: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font-size: .92rem;
+}
+.sk-info b { color: var(--ink); margin-right: 6px; }
+
+@media (max-width: 639px) { .sk-label { font-size: .7rem; padding: 1px 7px; } }

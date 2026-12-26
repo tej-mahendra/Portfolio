@@ -5,7 +5,7 @@
 
 .contact {
   border-top: 1px solid var(--line);
-  padding-bottom: 140px;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); /* clears the floating dock */
 }
 
 .contact p {

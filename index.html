@@ -24,9 +24,15 @@
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
+  <style>
+    @font-face { font-family: "Instrument Serif"; src: url(/fonts/instrument-serif-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+    .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #f2f5f6; color: #0d1a21; font: italic 400 clamp(1.9rem, 3.4vw, 2.9rem)/1.2 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
+    [data-theme="dark"] .boot { background: #0a1117; color: #e8f0f3; }
+  </style>
 </head>
 <body>
-  <div id="root"></div>
+  <!-- Painted instantly; React replaces it with the animated intro. -->
+  <div id="root"><div class="boot"></div></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

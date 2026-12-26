@@ -43,7 +43,7 @@ export function SectionDock({ onResume }) {
       (entries) =>
         entries.forEach(
           (e) =>
-            e.isIntersecting && !scrolling.current && setActive(e.target.id),
+            e.isIntersecting && !scrolling.current && setActive(e.target.id === "skills" ? "stack" : e.target.id),
         ),
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -51,6 +51,8 @@ export function SectionDock({ onResume }) {
       const el = document.getElementById(id);
       el && io.observe(el);
     });
+    const skills = document.getElementById("skills"); // shares the Stack dock icon
+    skills && io.observe(skills);
     return () => {
       io.disconnect();
       cancelSmoothScroll();

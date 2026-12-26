@@ -1,38 +1,48 @@
 [
   {
     "slug": "summariv",
+    "tier": "flagship",
+    "order": 1,
+    "tagline": "Ask a question about a lecture and jump to the clip that answers it.",
+    "domain": "AI engineering",
+    "demo": {
+      "question": "Define alchemy",
+      "answer": "Alchemy is a way of thinking philosophically about stuff by changing it.",
+      "confidence": 81,
+      "moment": "02:14"
+    },
     "title": "SummariV",
     "category": "AI / ML",
-    "discipline": "Multimodal RAG & Video Understanding",
+    "discipline": "Multimodal RAG & Video Search",
     "year": 2026,
-    "summary": "Ask a question about a lecture and watch the clip that supports the answer.",
+    "summary": "Ask a question about a lecture, read the answer and replay the original explanation.",
     "features": [
       {
-        "title": "Search across speech and slides",
-        "detail": "A lecturer might say “this process” while the slide names it. SummariV searches the spoken explanation and the captions of sampled frames together."
+        "title": "Start with the summary",
+        "detail": "Skim the lecture’s main ideas to decide which explanation you want to revisit."
       },
       {
-        "title": "Check an answer in context",
-        "detail": "The answer sits beside a playable extract. Students can hear the original wording and see what was on screen when the lecturer explained it."
+        "title": "Search what was said and shown",
+        "detail": "When a lecturer says “this diagram,” the transcript tells only half the story. SummariV also searches descriptions of sampled frames."
       },
       {
-        "title": "Ask another question",
-        "detail": "Transcription, captioning and indexing happen when the video is processed. A follow-up question reuses that work."
+        "title": "Check the answer in context",
+        "detail": "Play the clip beside the answer to hear the lecturer’s wording and see the example on screen."
       },
       {
-        "title": "Follow the processing stages",
-        "detail": "The interface shows when the lecture has been uploaded, transcribed, captioned and indexed so students know when they can start asking questions."
+        "title": "Keep asking",
+        "detail": "Each new question reuses the search indexes, so you can explore another topic without processing the video again."
       }
     ],
-    "engineering": "Whisper transcribes the audio and BLIP captions sampled frames. SBERT embeds both kinds of text, and FAISS searches their separate indexes. The demo sends the retrieved evidence to a language model through Groq. FFmpeg cuts the corresponding clip from the source video. FastAPI connects the pipeline to the web interface through an ngrok tunnel.",
+    "engineering": "Whisper timestamps speech and BLIP describes frames sampled with OpenCV. SBERT encodes both kinds of text for search in separate FAISS indexes. The FastAPI demo ranks matches from both, removes duplicate text and sends the remaining context to Groq for answer generation. FFmpeg cuts the replay from the original recording.",
     "facts": [
       {
         "title": "Domain",
-        "detail": "Educational technology"
+        "detail": "Educational Technology"
       },
       {
-        "title": "Solution",
-        "detail": "Video question answering"
+        "title": "Problem",
+        "detail": "Finding relevant explanations in long lectures"
       },
       {
         "title": "My role",
@@ -44,20 +54,20 @@
       },
       {
         "title": "Engineering focus",
-        "detail": "Retrieval & evidence grounding"
+        "detail": "Semantic retrieval & evidence grounding"
       }
     ],
     "technology": [
       "Python",
-      "FastAPI",
       "Whisper",
-      "FAISS",
-      "Groq API",
       "BLIP",
+      "FAISS",
       "SBERT",
-      "FLAN-T5",
+      "FastAPI",
+      "FFmpeg",
       "OpenCV",
-      "FFmpeg"
+      "Groq API",
+      "FLAN-T5"
     ],
     "source": "https://github.com/tej-mahendra/SummariV",
     "cover": "cover.webp",
@@ -65,21 +75,21 @@
     "lead": "What if every answer came with a replay button?",
     "challenges": [
       {
-        "title": "Keeping speech and images in sync",
-        "problem": "A sentence lasts several seconds. A sampled frame captures one instant. Matching them by their position in a list would lose the relationship between the two.",
-        "decision": "We kept start and end times on transcript segments and timestamps on frame captions. The retrieved evidence could then point back to the original recording."
+        "title": "When to say “I couldn’t find it”",
+        "problem": "Even a question about a topic the lecture never covers can return a search result.",
+        "decision": "We check the strongest match before generating an answer. If it’s too weak, SummariV tells the student it couldn’t find an answer in the lecture."
       },
       {
-        "title": "Finding the right clip",
-        "problem": "A search result can mention the right term without including the explanation. A plausible answer can hide that failure.",
-        "decision": "We evaluated answer relevance, supporting evidence and clip timing separately. That made it possible to tell whether a change helped the text, the clip or both."
+        "title": "Where should the clip begin?",
+        "problem": "A single frame can match a question better than any sentence, but it can’t tell us when the explanation began.",
+        "decision": "When speech matches are available, we use the highest-ranked passage to time the replay. We add a little time on either side so the clip feels less abrupt."
       }
     ],
     "workflow": [
       "Lecture",
       "Speech & frames",
       "Evidence search",
-      "Answer & clip"
+      "Answer & replay"
     ],
     "gallery": [
       {
@@ -91,289 +101,51 @@
         "alt": "The full lecture summary in SummariV"
       }
     ],
-    "featureHeading": "From a question to the exact moment",
-    "decisionHeading": "What makes a clip good evidence?",
+    "featureHeading": "From a quick recap to a closer look",
+    "decisionHeading": "What earns a replay?",
     "story": [
-      "SummariV lets students ask a question about a lecture and replay the moment that supports the answer. I led the project and worked on retrieval, answer generation and the web interface.",
-      "We tested eight FLAN-T5 configurations on 44 EDU-VSUM questions. The best raised average answer relevance from 0.745 to 0.834. We also checked whether each clip supported the answer and started at the right moment. The web demo uses Groq, so those scores apply only to the research pipeline."
-    ]
-  },
-  {
-    "slug": "resume-jd-matcher",
-    "title": "Resume–JD Matcher",
-    "category": "AI / ML",
-    "discipline": "Semantic Matching",
-    "year": 2025,
-    "summary": "Compare a résumé with a job description and see which requirements need clearer evidence.",
-    "features": [
-      {
-        "title": "Compare language in context",
-        "detail": "A posting might ask for API development while a résumé describes building endpoints. The model can consider how the two phrases relate."
-      },
-      {
-        "title": "Locate missing evidence",
-        "detail": "The review flags requirements that the résumé may leave unclear. Applicants can separate experience they forgot to mention from a skill they still need to learn."
-      },
-      {
-        "title": "Revise with a purpose",
-        "detail": "A match score gives an overall impression. Specific suggestions give the applicant a place to start editing."
-      }
-    ],
-    "engineering": "The Flask API sends both documents to Gemini 2.5 Flash. The React interface pairs the score with potential gaps and suggested edits. The applicant can check each suggestion against their experience.",
-    "facts": [
-      {
-        "title": "Domain",
-        "detail": "Career development"
-      },
-      {
-        "title": "Solution",
-        "detail": "Résumé feedback"
-      },
-      {
-        "title": "My role",
-        "detail": "AI & Full Stack Developer"
-      },
-      {
-        "title": "Architecture",
-        "detail": "React client and Flask API"
-      },
-      {
-        "title": "Engineering focus",
-        "detail": "Semantic matching"
-      }
-    ],
-    "technology": [
-      "Python",
-      "Flask",
-      "React",
-      "Gemini 2.5 Flash"
-    ],
-    "cover": "cover.webp",
-    "alt": "Résumé Matcher interface showing the résumé upload and job description fields",
-    "screenshot": "screenshot.webp",
-    "live": "https://resume-matcher-psi-eight.vercel.app/",
-    "source": "https://github.com/tej-mahendra/Resume-Matcher",
-    "lead": "A match score leaves one question unanswered. What should I change?",
-    "challenges": [
-      {
-        "title": "Different words for similar work",
-        "problem": "A literal keyword comparison can miss relevant experience when the applicant and employer use different terms.",
-        "decision": "I passed both documents to the same model for a contextual comparison. The user can review the suggested matches."
-      },
-      {
-        "title": "A gap in the document",
-        "problem": "An omitted skill tells us very little about whether someone has it.",
-        "decision": "I paired the score with reviewable suggestions. The applicant decides which changes they can support with real examples."
-      }
-    ],
-    "workflow": [
-      "Résumé & role",
-      "Flask API",
-      "Gemini analysis",
-      "Review & edit"
-    ],
-    "featureHeading": "A second look at your résumé",
-    "decisionHeading": "When a missing keyword can mislead",
-    "story": [
-      "A résumé can describe a skill using different words from a job posting. The matcher highlights where the two agree and where an applicant could give clearer evidence.",
-      "I built the comparison workflow from the React form to the Flask endpoint. I wanted applicants to be able to judge each suggestion against the experience they actually have."
-    ]
-  },
-  {
-    "slug": "schedguru",
-    "title": "SchedGuru",
-    "category": "Full-stack",
-    "discipline": "Academic Scheduling",
-    "year": 2024,
-    "summary": "Find open teaching slots, check room availability and generate exam seating plans.",
-    "features": [
-      {
-        "title": "Find a teaching slot",
-        "detail": "Staff can look up a faculty member’s timetable and check a particular slot without scanning a full departmental schedule."
-      },
-      {
-        "title": "Check room availability",
-        "detail": "Room and schedule records are available in the same application, so staff can check a room before planning an exam."
-      },
-      {
-        "title": "Generate a seating plan",
-        "detail": "The allocation routine randomises assignments and maps them to seats. Administrators can manage room and timetable records through the dashboard."
-      }
-    ],
-    "engineering": "Node.js handles seat allocation and exposes schedule lookups through Express. MongoDB stores the data behind those operations. React gives faculty and administrators separate views of that information.",
-    "facts": [
-      {
-        "title": "Domain",
-        "detail": "Academic administration"
-      },
-      {
-        "title": "Solution",
-        "detail": "Scheduling & exam seating"
-      },
-      {
-        "title": "My role",
-        "detail": "Backend Developer & Team Lead"
-      },
-      {
-        "title": "Architecture",
-        "detail": "Node.js API and MongoDB"
-      },
-      {
-        "title": "Engineering focus",
-        "detail": "Seat allocation"
-      }
-    ],
-    "technology": [
-      "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Bootstrap"
-    ],
-    "cover": "cover.webp",
-    "alt": "SchedGuru landing screen with navigation to faculty, rooms, and administration",
-    "screenshot": "screenshot.webp",
-    "live": "https://sched-guru.vercel.app/",
-    "source": "https://github.com/tej-mahendra/SchedGuru",
-    "lead": "An exam plan starts with a room, a time slot and a long list of constraints.",
-    "challenges": [
-      {
-        "title": "Random assignments, fixed rooms",
-        "problem": "A shuffled list of students still has to fit a real set of rooms and seat positions.",
-        "decision": "I implemented allocation on the server using the room records in MongoDB. The client displays the resulting plan."
-      },
-      {
-        "title": "Keeping lookups useful",
-        "problem": "A faculty member needs a quick answer about a time slot. An administrator needs to maintain the underlying records.",
-        "decision": "We separated the lookup views from the administrative controls while keeping both tied to the same schedule data."
-      }
-    ],
-    "workflow": [
-      "Room records",
-      "Schedule checks",
-      "Seat allocation",
-      "Exam plan"
-    ],
-    "featureHeading": "From an open slot to a seating plan",
-    "decisionHeading": "Where the timetable gets tricky",
-    "story": [
-      "Finding an available room and assigning exam seats both depend on knowing how campus resources are being used. SchedGuru brings those tasks together for faculty and administrators.",
-      "I led backend development in a two-person team. I was responsible for the seating algorithm and the data behind timetable and room lookups."
-    ]
-  },
-  {
-    "slug": "resolink",
-    "title": "ResoLink",
-    "category": "Full-stack",
-    "discipline": "Resource Sharing Platform",
-    "year": 2024,
-    "summary": "Find study materials by topic and save useful resources to a personal shelf.",
-    "features": [
-      {
-        "title": "Publish with context",
-        "detail": "Uploaders can attach a category and topic tags so classmates can discover a file without knowing its original name."
-      },
-      {
-        "title": "Narrow a search",
-        "detail": "Students can filter a shared collection by topic and return to their own saved materials later."
-      },
-      {
-        "title": "See what people use",
-        "detail": "A profile brings uploads, likes and saves together so contributors can see how their resources are being used."
-      }
-    ],
-    "engineering": "I built the upload, discovery and account flows. Tags organise resources by topic, and separate likes and saves let students recommend a resource without adding it to their own shelf.",
-    "facts": [
-      {
-        "title": "Domain",
-        "detail": "Education"
-      },
-      {
-        "title": "Solution",
-        "detail": "Study material library"
-      },
-      {
-        "title": "My role",
-        "detail": "Full Stack Developer"
-      },
-      {
-        "title": "Architecture",
-        "detail": "MERN with REST APIs"
-      },
-      {
-        "title": "Engineering focus",
-        "detail": "Search & discovery"
-      }
-    ],
-    "technology": [
-      "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Bootstrap",
-      "JWT",
-      "bcrypt"
-    ],
-    "cover": "cover.webp",
-    "alt": "ResoLink landing screen in a dark device frame",
-    "screenshot": "screenshot.webp",
-    "live": "https://resolink.vercel.app/",
-    "source": "https://github.com/tej-mahendra/Resource-Sharing-Platform",
-    "lead": "Sharing a file takes seconds. Finding it again before an exam can take much longer.",
-    "challenges": [
-      {
-        "title": "Discovery after the original upload",
-        "problem": "A file name that makes sense to the uploader may mean very little to another student.",
-        "decision": "I made categories and tags part of the upload process so students have more than a file name to search by."
-      },
-      {
-        "title": "Two reasons to keep a resource",
-        "problem": "A student might appreciate a useful guide without needing it for their own revision.",
-        "decision": "I separated likes from saves. A like recognises a contribution. A save adds the item to a personal study shelf."
-      }
-    ],
-    "workflow": [
-      "Upload",
-      "Categorise",
-      "Find by topic",
-      "Save for later"
-    ],
-    "featureHeading": "Finding the notes you need before an exam",
-    "decisionHeading": "What happens after someone shares a file?",
-    "story": [
-      "Study notes shared in a group chat are easy to lose. ResoLink gives students a shared library they can search by topic and a personal shelf for material they want to revisit.",
-      "I built ResoLink independently, from the account and upload APIs to the search interface and personal library."
+      "“Where did the lecturer say that?” I wanted students to be able to check an AI answer without searching through the recording themselves. I led SummariV and worked on retrieval, answer generation and the web interface.",
+      "A good answer can still point to the wrong clip. We tested eight FLAN-T5 configurations on 44 EDU-VSUM questions, scoring answer relevance, supporting evidence and clip timing separately. The best configuration raised average answer relevance from 0.745 to 0.834 and improved the scores for evidence and timing."
     ]
   },
   {
     "slug": "moneymate",
+    "tier": "row",
+    "order": 5,
+    "domain": "Personal finance",
     "title": "MoneyMate",
     "category": "Mobile",
-    "discipline": "Personal Finance",
-    "summary": "An expense tracker for Android and the web, with a custom logo and a home-screen widget.",
+    "source": "https://github.com/tej-mahendra/MoneyMate",
+    "live": "https://moneymate-matcha.vercel.app/",
+    "discipline": "Privacy-First Budgeting",
+    "summary": "Set monthly limits, log purchases and see what’s left to spend. Your records stay on your device, with no account or cloud sync.",
     "features": [
       {
-        "title": "Capture an expense quickly",
-        "detail": "The home-screen widget gives Android users a shortcut to record a purchase when it happens."
+        "title": "Plan before you spend",
+        "detail": "Set savings targets and spending limits by category. See how much of your income you still have to allocate."
       },
       {
-        "title": "Keep the experience familiar",
-        "detail": "A shared web interface carries the same visual language from the browser into the Android app."
+        "title": "Check what’s left as you go",
+        "detail": "Open the entry form from the Android widget. Once you save a purchase, your remaining budget updates to reflect it."
       },
       {
-        "title": "Take records along",
-        "detail": "Encrypted export and import give users a way to back up and restore financial records when moving installations."
+        "title": "Look back at the month",
+        "detail": "Compare what you spent with what you planned, category by category. See where you went over and where you had room to spare."
+      },
+      {
+        "title": "Your finances stay yours",
+        "detail": "No sign-ups, no servers, no cloud sync. Your financial records stay on your device, with encrypted backups whenever you choose to move them."
       }
     ],
-    "engineering": "The Android widget provides a shortcut to expense entry. The web app and Android build share a codebase, with encrypted export and import for moving records between installations.",
+    "engineering": "React and TypeScript power the web and Android apps. Dexie stores records in IndexedDB, and the app calculates remaining budgets locally. For shared bills, only your share counts as spending. A Capacitor bridge sends totals to the Android widget, where you can hide amounts from view.",
     "facts": [
       {
         "title": "Domain",
-        "detail": "Personal finance"
+        "detail": "Personal Finance"
       },
       {
-        "title": "Solution",
-        "detail": "Expense tracker"
+        "title": "Problem",
+        "detail": "Limited visibility into everyday spending"
       },
       {
         "title": "My role",
@@ -381,77 +153,356 @@
       },
       {
         "title": "Architecture",
-        "detail": "Web app with Capacitor"
+        "detail": "Offline-first PWA & Android"
       },
       {
         "title": "Engineering focus",
-        "detail": "Quick expense entry"
+        "detail": "Data privacy & local persistence"
       }
     ],
     "technology": [
+      "React",
+      "TypeScript",
       "Capacitor",
-      "JavaScript",
-      "Android",
-      "PWA"
+      "IndexedDB",
+      "Dexie.js",
+      "Zustand",
+      "Recharts",
+      "Vite",
+      "Vitest"
     ],
     "icon": "wallet",
     "hue": 152,
-    "lead": "How little effort should it take to log a purchase?",
+    "lead": "How much can I still spend this month?",
     "challenges": [
       {
-        "title": "Reducing friction at the point of purchase",
-        "problem": "A small expense is easy to forget when recording it means navigating through several screens.",
-        "decision": "I added a home-screen entry point so recording a purchase can start outside the main app."
+        "title": "Moving phones without cloud sync",
+        "problem": "Keeping records on one device leaves a practical question. How do you take your history to a new phone?",
+        "decision": "I added encrypted backups that you can save and restore with a passphrase. You choose when to export your records and where to keep the file."
       },
       {
-        "title": "Sharing code across platforms",
-        "problem": "A browser interface can handle day-to-day tracking, while an Android widget needs access to the phone’s home screen.",
-        "decision": "I kept the core experience in the web app and used Capacitor to connect it to Android functionality."
+        "title": "Keeping last month’s budget intact",
+        "problem": "If you spent ₹5,500 against a ₹5,000 limit last month, raising the limit to ₹6,000 today could make that overspend disappear.",
+        "decision": "I keep a history of category limits so each review uses the budget that applied that month."
       }
     ],
     "workflow": [
-      "Quick entry",
-      "Expense details",
-      "Saved records",
-      "Encrypted export"
+      "Set limits",
+      "Log purchases",
+      "Check what’s left",
+      "Review the month"
     ],
-    "featureHeading": "Logging a purchase on the go",
-    "decisionHeading": "Keeping quick entry quick",
+    "featureHeading": "Know your spending. Own your data.",
+    "decisionHeading": "What stays private, and what stays accurate?",
     "story": [
-      "MoneyMate lets people record everyday spending from their phone or browser. The Android widget puts quick entry on the home screen.",
-      "I designed the product, its visual identity and the expense entry experience. I also worked on how the web app connects to Android features."
+      "I built MoneyMate around a question that comes up long before the end of the month. A bank balance tells you what’s in your account. A budget tells you what’s still available for groceries, travel or a night out.",
+      "I designed the interface and built the Android and web apps to work entirely offline. You can plan the month, track purchases and review your spending without sending your financial history to a server."
+    ]
+  },
+  {
+    "slug": "resume-jd-matcher",
+    "tier": "featured",
+    "order": 2,
+    "tagline": "Find the gaps between a résumé and a job description.",
+    "domain": "Generative AI",
+    "title": "Resume–JD Matcher",
+    "category": "AI / ML",
+    "discipline": "Semantic Matching & Document Intelligence",
+    "year": 2025,
+    "summary": "Compare your résumé against a job description, uncover missing requirements and get personalised suggestions to strengthen your application.",
+    "features": [
+      {
+        "title": "Different words, similar experience",
+        "detail": "A role might ask for API development while your résumé describes building backend endpoints. The matcher considers how those descriptions relate."
+      },
+      {
+        "title": "Look beyond the percentage",
+        "detail": "Explore individual match scores across six areas, including skills, experience, projects, education, certifications and responsibilities."
+      },
+      {
+        "title": "Know what to improve",
+        "detail": "Identify requirements your résumé leaves unclear and review suggestions tailored to the role before making your next edit."
+      }
+    ],
+    "engineering": "PyPDF2 and python-docx extract résumé content, with Tesseract OCR as a fallback for PDFs without readable text. Flask coordinates two Gemini 2.5 Flash calls. The first extracts job requirements, and the second evaluates the résumé against them. React presents the structured response as section scores, potential gaps and personalised recommendations.",
+    "facts": [
+      {
+        "title": "Domain",
+        "detail": "Career Development"
+      },
+      {
+        "title": "Problem",
+        "detail": "Relevant experience going unnoticed"
+      },
+      {
+        "title": "My role",
+        "detail": "AI & Full-Stack Developer"
+      },
+      {
+        "title": "Architecture",
+        "detail": "Two-stage LLM pipeline"
+      },
+      {
+        "title": "Engineering focus",
+        "detail": "Semantic matching & structured outputs"
+      }
+    ],
+    "technology": [
+      "Gemini 2.5 Flash",
+      "Python",
+      "Flask",
+      "React",
+      "PyPDF2",
+      "python-docx",
+      "Tesseract OCR",
+      "Tailwind CSS",
+      "Vite",
+      "Axios"
+    ],
+    "cover": "cover.webp",
+    "alt": "Résumé Matcher interface showing the résumé upload and job description fields",
+    "screenshot": "screenshot.webp",
+    "live": "https://resume-matcher-psi-eight.vercel.app/",
+    "source": "https://github.com/tej-mahendra/Resume-Matcher",
+    "lead": "What if you’re a better fit than your résumé suggests?",
+    "challenges": [
+      {
+        "title": "Understanding the role first",
+        "problem": "Job descriptions often mix essential qualifications, experience requirements and preferred skills in a few paragraphs.",
+        "decision": "I separated the evaluation into two stages. The first extracts and organises the employer’s requirements. The second uses those requirements to assess the résumé."
+      },
+      {
+        "title": "A missing skill or a missing sentence?",
+        "problem": "A résumé can leave out a skill the applicant already possesses. An overall match score cannot explain that distinction.",
+        "decision": "I paired section-level scores with potential gaps and suggested improvements, giving applicants the opportunity to decide which changes their experience supports."
+      }
+    ],
+    "workflow": [
+      "Résumé & job description",
+      "Extract requirements",
+      "Compare experience",
+      "Review feedback"
+    ],
+    "featureHeading": "A closer look before you apply",
+    "decisionHeading": "The thinking behind the score",
+    "story": [
+      "You’ve built the project. You’ve worked with the technology. Somewhere between doing the work and describing it in a few bullet points, important details can disappear.",
+      "I built Resume–JD Matcher to help applicants recognise those gaps. From document extraction to the final review interface, I designed the workflow around one question. How clearly does your résumé communicate what this particular role requires?"
+    ]
+  },
+  {
+    "slug": "resolink",
+    "tier": "featured",
+    "order": 3,
+    "tagline": "A shared library for course notes.",
+    "domain": "Full-stack",
+    "title": "ResoLink",
+    "category": "Full-stack",
+    "discipline": "Resource Sharing & Discovery",
+    "year": 2024,
+    "summary": "A shared learning library where students discover, contribute and save resources across academics, programming and software development.",
+    "features": [
+      {
+        "title": "Explore by interest",
+        "detail": "Browse academic materials, competitive programming resources and development guides. Narrow your search using topic tags."
+      },
+      {
+        "title": "Share what helped you",
+        "detail": "Contribute a Google Drive link with a descriptive title and relevant tags so other students can discover it."
+      },
+      {
+        "title": "Build your own library",
+        "detail": "Save resources for future reference, revisit liked materials and track your contributions through a personal dashboard."
+      }
+    ],
+    "engineering": "The React frontend communicates with Node.js and Express APIs backed by MongoDB. Each resource is stored as a link with its title, tags and contributor details. Resources are retrieved by domain and filtered locally as students search. Account APIs manage authentication, uploads, likes and saved collections.",
+    "facts": [
+      {
+        "title": "Domain",
+        "detail": "Educational Technology"
+      },
+      {
+        "title": "Problem",
+        "detail": "Scattered learning resources"
+      },
+      {
+        "title": "My role",
+        "detail": "Project Lead & Full-Stack Developer"
+      },
+      {
+        "title": "Architecture",
+        "detail": "MERN stack with REST APIs"
+      },
+      {
+        "title": "Engineering focus",
+        "detail": "Search, discovery & personalisation"
+      }
+    ],
+    "technology": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Bootstrap",
+      "React Router",
+      "React Hook Form",
+      "Recharts",
+      "JWT",
+      "bcrypt",
+      "Vite"
+    ],
+    "cover": "cover.webp",
+    "alt": "ResoLink landing screen in a dark device frame",
+    "screenshot": "screenshot.webp",
+    "live": "https://resolink.vercel.app/",
+    "source": "https://github.com/tej-mahendra/Resource-Sharing-Platform",
+    "lead": "Can someone send that link again?",
+    "challenges": [
+      {
+        "title": "Search the way students remember",
+        "problem": "A student might remember studying binary trees without remembering the document’s title or who shared it.",
+        "decision": "We introduced topic tags with partial, case-insensitive matching. Filtering happens directly in React after loading a domain’s resources, avoiding a new server request for every keystroke."
+      },
+      {
+        "title": "A like and a bookmark mean different things",
+        "problem": "A student might appreciate a helpful guide without needing it in their personal revision material.",
+        "decision": "We separated likes and saves into independent collections, letting students recognise useful contributions while keeping their study library relevant."
+      }
+    ],
+    "workflow": [
+      "Share a resource",
+      "Add topic tags",
+      "Discover by topic",
+      "Save for later"
+    ],
+    "featureHeading": "Shared by students. Organised for learning.",
+    "decisionHeading": "What makes a resource easy to find again?",
+    "story": [
+      "A classmate shares exam notes, a senior recommends a coding guide, and someone drops a useful tutorial into the group chat. A few weeks later, all three are buried under hundreds of messages.",
+      "I led the development of ResoLink alongside my teammates to give those resources a home. We built a shared library where students can contribute what helped them, discover resources by topic and create collections around their own learning goals."
+    ]
+  },
+  {
+    "slug": "schedguru",
+    "tier": "row",
+    "order": 4,
+    "domain": "Backend",
+    "title": "SchedGuru",
+    "category": "Full-stack",
+    "discipline": "Academic Scheduling & Exam Automation",
+    "year": 2024,
+    "summary": "Find available faculty, automate exam seating arrangements and locate individual seats through an interactive classroom layout.",
+    "features": [
+      {
+        "title": "Find time to meet",
+        "detail": "Search for a faculty member by name, explore their timetable or select a day and period to see who’s available."
+      },
+      {
+        "title": "Plan an examination",
+        "detail": "Administrators select an exam date, subjects and classrooms to generate randomised seating arrangements based on available capacity."
+      },
+      {
+        "title": "Find your seat",
+        "detail": "Enter your roll number to discover your assigned classroom and seat number, with your position highlighted in the room layout."
+      }
+    ],
+    "engineering": "Express APIs handle faculty schedules, availability queries and examination requests. Node.js runs the seating algorithm using classroom records from MongoDB. The resulting assignments are stored for retrieval, and React translates them into interactive seating layouts with roll-number search and individual seat highlighting.",
+    "facts": [
+      {
+        "title": "Domain",
+        "detail": "Academic Administration"
+      },
+      {
+        "title": "Problem",
+        "detail": "Manual scheduling & exam coordination"
+      },
+      {
+        "title": "My role",
+        "detail": "Team Lead & Backend Developer"
+      },
+      {
+        "title": "Architecture",
+        "detail": "MERN stack with REST APIs"
+      },
+      {
+        "title": "Engineering focus",
+        "detail": "Seat allocation & availability queries"
+      }
+    ],
+    "technology": [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "React",
+      "Bootstrap",
+      "React Router",
+      "Axios",
+      "Vite"
+    ],
+    "cover": "cover.webp",
+    "alt": "SchedGuru landing screen with navigation to faculty, rooms, and administration",
+    "screenshot": "screenshot.webp",
+    "live": "https://sched-guru.vercel.app/",
+    "source": "https://github.com/tej-mahendra/SchedGuru",
+    "lead": "The night before an exam, finding your seat should be the easy part.",
+    "challenges": [
+      {
+        "title": "Random assignments, fixed classrooms",
+        "problem": "Shuffling roll numbers is straightforward. Distributing students across classrooms with different seating capacities and physical layouts adds another layer of complexity.",
+        "decision": "I implemented the allocation algorithm on the server, using classroom records to map randomised student assignments to individual seat positions."
+      },
+      {
+        "title": "One timetable, two different questions",
+        "problem": "A student might want to know when a particular faculty member is free, or which faculty members are available during a specific period.",
+        "decision": "I developed separate lookup APIs for faculty schedules and time-based availability, allowing the same timetable data to answer both questions."
+      }
+    ],
+    "workflow": [
+      "Configure exam",
+      "Select classrooms",
+      "Allocate seats",
+      "Find your seat"
+    ],
+    "featureHeading": "From faculty hours to exam halls",
+    "decisionHeading": "The logic behind the schedule",
+    "story": [
+      "For a student, an exam seating plan comes down to two questions. Which room do I go to, and where do I sit? For the administrator preparing it, those answers depend on student lists, classroom capacities and allocation rules.",
+      "I led the team behind SchedGuru and took responsibility for the backend, including the seating algorithm and timetable APIs. Together, we brought exam planning and faculty availability into a single platform for students and administrators."
     ]
   },
   {
     "slug": "agri-advisor",
+    "tier": "row",
+    "order": 6,
+    "domain": "Android",
     "title": "Agri Advisor",
     "category": "Mobile",
-    "discipline": "Smart Farming",
+    "discipline": "Machine Learning for Agriculture",
     "year": 2023,
-    "summary": "Explore crop recommendations and check local weather in one Android app.",
+    "summary": "Explore crop recommendations based on soil and climate measurements, check current weather and discover crop information from one Android app.",
     "features": [
       {
-        "title": "Request crop guidance",
-        "detail": "The app sends inputs to a Flask service running the crop recommendation model and brings the suggestion back to the Android dashboard."
+        "title": "Start with the soil",
+        "detail": "Enter nitrogen, phosphorus, potassium and pH readings alongside temperature, humidity and rainfall to receive a crop recommendation tailored to those conditions."
       },
       {
-        "title": "Check local conditions",
-        "detail": "Weather information appears alongside the recommendation so a user can review current conditions before acting."
+        "title": "Keep an eye on the weather",
+        "detail": "Check current temperature, humidity, wind speed and weather conditions through an integrated weather dashboard."
       },
       {
-        "title": "Explore alternatives",
-        "detail": "A searchable crop list lets users explore other options beyond the first model response."
+        "title": "Get to know the crop",
+        "detail": "Search a collection of crops, explore descriptions and images, and learn more about alternatives before making a choice."
       }
     ],
-    "engineering": "I connected a Java Android client to a scikit-learn model served by Flask. Firebase handles accounts and saved data, and OpenWeatherMap supplies local weather.",
+    "engineering": "The native Android client collects seven soil and climate measurements and sends them as a JSON request through Volley. A Flask API runs the scikit-learn model and returns a recommended crop. OpenWeatherMap supplies current weather conditions, while Firebase handles authentication and provides the searchable crop library.",
     "facts": [
       {
         "title": "Domain",
-        "detail": "Digital agriculture"
+        "detail": "Digital Agriculture"
       },
       {
-        "title": "Solution",
-        "detail": "Crop guidance on Android"
+        "title": "Problem",
+        "detail": "Choosing crops for field conditions"
       },
       {
         "title": "My role",
@@ -459,7 +510,7 @@
       },
       {
         "title": "Architecture",
-        "detail": "Native Android and Flask API"
+        "detail": "Native Android & Flask API"
       },
       {
         "title": "Engineering focus",
@@ -469,71 +520,76 @@
     "technology": [
       "Java",
       "Android SDK",
-      "Firebase",
       "Flask",
       "scikit-learn",
+      "Firebase",
       "OpenWeatherMap",
-      "XML"
+      "Volley",
+      "XML",
+      "Glide"
     ],
     "cover": "cover.webp",
     "alt": "Concept illustration of a leaf assembled from fine green lines",
     "source": "https://github.com/tej-mahendra/Agri-Advisor",
-    "lead": "A crop suggestion needs the context of local weather.",
+    "lead": "Seven measurements. One question. What should I grow?",
     "challenges": [
       {
-        "title": "Running a Python model from Android",
-        "problem": "The model runs in Python and the native app is written in Java. Moving the training code onto a phone would complicate both.",
-        "decision": "I exposed predictions through a Flask API and kept the Android client responsible for collecting inputs and presenting results."
+        "title": "Java on the phone, Python on the server",
+        "problem": "The crop recommendation model runs in Python, while the native Android application is built in Java. Running both environments on the device would complicate deployment.",
+        "decision": "I integrated the Flask prediction service through a dedicated API handler, keeping model execution on the server while Android manages inputs, requests and results."
       },
       {
-        "title": "Working with changing conditions",
-        "problem": "A model suggestion and a current weather reading answer different questions. Weather also depends on a live connection.",
-        "decision": "I kept the recommendation and local conditions separate on the dashboard. Offline reliability remains an area for further work."
+        "title": "When a prediction cannot be delivered",
+        "problem": "An invalid soil reading, a network timeout and an unexpected server response can all interrupt a recommendation, each for a different reason.",
+        "decision": "I added numerical input validation and distinct error messages for connectivity issues, timeouts and invalid responses so users could understand what went wrong."
       }
     ],
     "workflow": [
-      "Android inputs",
-      "Flask API",
-      "Crop model",
-      "Dashboard"
+      "Field measurements",
+      "Validate inputs",
+      "ML prediction",
+      "Crop recommendation"
     ],
-    "featureHeading": "A field, a forecast and a crop choice",
-    "decisionHeading": "When the weather changes",
+    "featureHeading": "From soil readings to crop choices",
+    "decisionHeading": "Bringing machine learning to mobile",
     "story": [
-      "Agri Advisor brings crop suggestions and local weather into one Android dashboard. Farmers can explore options and check conditions without switching apps.",
-      "I built the Android client and connected it to a prediction service, live weather and Firebase accounts. The project taught me where a mobile app depends on a network connection."
+      "A soil report can tell you how much nitrogen, phosphorus and potassium a field contains. Turning those numbers into a meaningful crop choice is a different challenge.",
+      "I developed the Android application for Agri Advisor, connecting a machine learning prediction service with weather information and a searchable crop library. The goal was to give farmers a practical way to explore what their field conditions could support."
     ]
   },
   {
     "slug": "crop-recommendation-yield",
+    "tier": "row",
+    "order": 7,
+    "domain": "Machine learning",
     "title": "Crop Recommendation & Yield Prediction",
     "category": "AI / ML",
-    "discipline": "Agricultural Models",
+    "discipline": "Predictive Modelling & Agricultural Analytics",
     "year": 2023,
-    "summary": "Which crop suits these conditions, and how much might it yield?",
+    "summary": "Recommend suitable crops, explore related alternatives and estimate agricultural production using soil, climate and historical cultivation data.",
     "features": [
       {
-        "title": "Compare crop suitability",
-        "detail": "The classifier uses soil nutrients, pH and climate measurements to suggest a crop for the supplied conditions."
+        "title": "What could grow here?",
+        "detail": "Explore crop suitability using seven measurements covering soil nutrients, pH, temperature, humidity and rainfall."
       },
       {
-        "title": "Estimate production",
-        "detail": "A separate model estimates yield using the crop and cultivation details, including year, season and area."
+        "title": "What else shares these conditions?",
+        "detail": "Discover related crops grouped by K-Means clustering and explore similarities within the agricultural dataset."
       },
       {
-        "title": "Run predictions from a web app",
-        "detail": "The Flask interface loads the saved models and preprocessing steps, allowing new inputs to follow the same preparation used in training."
+        "title": "How much could it produce?",
+        "detail": "Enter a crop, season, cultivation year and land area to estimate total production in metric tonnes using historical agricultural records."
       }
     ],
-    "engineering": "The classifier uses soil and climate measurements. The regression model uses cultivation details such as season and area. Saving preprocessing alongside the models keeps inputs consistent between training and the Flask application.",
+    "engineering": "Pandas and NumPy handle data preparation across two agricultural datasets. Random Forest models perform crop classification and production regression, while K-Means groups crop records by shared characteristics. Flask exposes dedicated prediction endpoints that load saved models and preprocessing artefacts, connecting the machine learning workflows to a web interface.",
     "facts": [
       {
         "title": "Domain",
-        "detail": "Agriculture"
+        "detail": "Agricultural Analytics"
       },
       {
-        "title": "Solution",
-        "detail": "Crop selection & yield estimates"
+        "title": "Problem",
+        "detail": "Crop selection & harvest estimation"
       },
       {
         "title": "My role",
@@ -541,82 +597,86 @@
       },
       {
         "title": "Architecture",
-        "detail": "Classification and regression"
+        "detail": "Classification, regression & clustering"
       },
       {
         "title": "Engineering focus",
-        "detail": "Consistent model inputs"
+        "detail": "Model selection & evaluation"
       }
     ],
     "technology": [
       "Python",
       "scikit-learn",
       "Pandas",
+      "Flask",
       "NumPy",
       "Matplotlib",
       "Seaborn",
-      "Flask",
-      "Pickle"
+      "Pickle",
+      "JavaScript"
     ],
     "cover": "cover.webp",
     "alt": "Concept illustration of two peaks in a wireframe terrain",
     "source": "https://github.com/tej-mahendra/Crop_Recommendation",
-    "lead": "Choosing a crop and estimating its yield are two different predictions.",
+    "lead": "A crop name is one prediction. A harvest is another.",
     "challenges": [
       {
-        "title": "Different outputs need different tests",
-        "problem": "Crop names are categories. Yield is a continuous value. A single accuracy number cannot explain both.",
-        "decision": "We used classification accuracy for crop choice and regression metrics for yield estimates."
+        "title": "Choosing the right learning approach",
+        "problem": "Recommending a crop requires predicting a category, while estimating production requires predicting a continuous quantity. Each task depends on different agricultural data.",
+        "decision": "We developed separate classification and regression pipelines, comparing six classifiers and two regressors. We also explored K-Means clustering to identify relationships between crops."
       },
       {
-        "title": "Keeping inputs consistent",
-        "problem": "A category encoded differently by the application can change the model input even when the user selects the same crop.",
-        "decision": "We saved the fitted transformations with the prediction pipeline and reused them in Flask."
+        "title": "What counts as a good prediction?",
+        "problem": "An incorrect crop recommendation and a production estimate several tonnes away from the actual result represent fundamentally different kinds of error.",
+        "decision": "We evaluated crop recommendations using accuracy and class-level performance reports. For production estimates, we used R², mean absolute error and root mean squared error to assess predictive performance and the size of the errors."
       }
     ],
     "workflow": [
-      "Field inputs",
-      "Preprocessing",
-      "Two models",
-      "Crop or yield"
+      "Explore data",
+      "Train models",
+      "Evaluate performance",
+      "Serve predictions"
     ],
-    "featureHeading": "Two questions a grower can ask",
-    "decisionHeading": "Where the two models diverge",
+    "featureHeading": "Three questions agricultural data can answer",
+    "decisionHeading": "Different predictions, different measures of success",
     "story": [
-      "I led a team of three building two models. One suggests a crop from soil and weather data. The other estimates yield from details such as the crop, season and area.",
-      "We measured how often the first model picked the correct crop. For yield, we used R² to see how much variation the model explained and root mean squared error to measure the size of its mistakes."
+      "A field might have the right conditions for growing rice, but identifying rice as a suitable crop tells us very little about how much that field could produce. Answering the second question requires a different dataset, a different model and a different definition of success.",
+      "I led a team of three in building machine learning pipelines for both problems. Our final Random Forest classifier achieved 99.32% accuracy on 440 held-out samples. We extended the project with production estimates, crop clustering and a Flask-based web application for exploring predictions."
     ]
   },
   {
     "slug": "lung-cancer-detector",
-    "title": "Lung Cancer Risk Classification",
+    "tier": "row",
+    "order": 8,
+    "domain": "ML experimentation",
+    "title": "Lung Cancer Classification Study",
     "category": "AI / ML",
-    "discipline": "Risk Classification",
+    "discipline": "Healthcare Analytics & Model Evaluation",
     "year": 2023,
-    "summary": "An exploratory study of how a classifier handles missed cases in a symptom dataset.",
+    "summary": "An exploratory machine learning study examining how class imbalance can hide classification errors behind a high accuracy score.",
     "features": [
       {
-        "title": "Inspect the sample",
-        "detail": "Histograms and correlation heatmaps help reveal how the recorded symptoms and lifestyle variables are distributed."
+        "title": "Understand the data",
+        "detail": "Explore demographic information, lifestyle indicators and recorded symptoms to understand the dataset and its uneven class distribution."
       },
       {
-        "title": "Train a baseline",
-        "detail": "Logistic regression provides a starting point for studying binary classification on structured data."
+        "title": "Establish a baseline",
+        "detail": "Train a logistic regression classifier to examine how a machine learning model handles structured healthcare data dominated by one outcome."
       },
       {
-        "title": "Review missed cases",
-        "detail": "Precision, recall and F1 offer different views of how the classifier behaves on labelled examples."
+        "title": "Investigate the mistakes",
+        "detail": "Compare precision, recall and F1-scores across both classes to uncover performance differences hidden by overall accuracy."
       }
     ],
-    "engineering": "I examined feature distributions and correlations, prepared the inputs and addressed class imbalance before training a logistic regression classifier.",
+    "engineering": "Python, Pandas and NumPy support data exploration and feature preparation. Scikit-learn trains an L2-regularised logistic regression classifier using an 80/20 train-test split. Classification reports and Matplotlib visualisations help examine how the model performs across positive and negative labels.",
     "facts": [
       {
         "title": "Domain",
-        "detail": "Healthcare analytics"
+        "detail": "Healthcare Analytics"
       },
       {
-        "title": "Solution",
-        "detail": "Exploratory risk classification"
+        "title": "Problem",
+        "detail": "Misleading accuracy on imbalanced data"
       },
       {
         "title": "My role",
@@ -624,47 +684,41 @@
       },
       {
         "title": "Architecture",
-        "detail": "Logistic regression"
+        "detail": "Binary logistic regression"
       },
       {
         "title": "Engineering focus",
-        "detail": "Class imbalance & recall"
+        "detail": "Model evaluation & error analysis"
       }
     ],
-    "technology": [
-      "Python",
-      "scikit-learn",
-      "Pandas",
-      "Matplotlib",
-      "NumPy"
-    ],
+    "technology": ["Python", "scikit-learn", "Pandas", "Matplotlib", "NumPy"],
     "cover": "cover.webp",
     "alt": "Concept illustration of a boundary separating two point clouds",
     "source": "https://github.com/tej-mahendra/LungCancerDetection",
-    "lead": "What can an accuracy score hide?",
+    "lead": "What happens when a model always says yes?",
     "challenges": [
       {
-        "title": "Uneven class sizes",
-        "problem": "An overall accuracy score can look strong even when performance differs sharply between classes.",
-        "decision": "I examined the class distribution, applied class balancing and reviewed recall and precision alongside accuracy."
+        "title": "When accuracy rewards the wrong behaviour",
+        "problem": "With 60 positive records among 62 test samples, a classifier that always predicted positive would achieve 96.77% accuracy.",
+        "decision": "I examined precision, recall and F1-scores for each class. The results revealed perfect positive recall alongside zero specificity, equivalent to a balanced accuracy of 50%."
       },
       {
-        "title": "Interpreting limited evidence",
-        "problem": "A result on a small dataset does not establish how a model would perform with new populations.",
-        "decision": "I kept the project exploratory and limited its conclusions to the dataset. The model has no established clinical use."
+        "title": "Knowing where the evidence ends",
+        "problem": "Only two negative examples appeared in the test set, offering very limited evidence about how the classifier would perform on a broader population.",
+        "decision": "I limited the conclusions to the available dataset and treated the findings as an exploratory classification study. The model has no established clinical use."
       }
     ],
     "workflow": [
-      "Tabular data",
-      "Feature preparation",
-      "Logistic model",
-      "Error analysis"
+      "Explore data",
+      "Prepare features",
+      "Train classifier",
+      "Analyse errors"
     ],
-    "featureHeading": "A closer look at missed cases",
-    "decisionHeading": "What the data can and can’t tell us",
+    "featureHeading": "Reading between the numbers",
+    "decisionHeading": "What the accuracy score left out",
     "story": [
-      "I used a lung cancer dataset to study how a classifier handles missed positive cases when one class is more common than the other.",
-      "I trained a logistic regression model and compared accuracy with precision, recall and F1. Recall showed how many positive cases the model caught. Precision showed how often a positive prediction was right. This was an exploratory study with no established clinical use."
+      "At first glance, 96.77% accuracy sounds like a successful machine learning experiment. The most interesting part of this project lies in the two predictions the model got wrong.",
+      "I trained a logistic regression classifier on a lung cancer survey dataset. Both misclassified records were the only negative examples in the test set. The model had predicted every record as positive, illustrating how easily class imbalance can disguise poor classification performance."
     ]
   }
 ]
